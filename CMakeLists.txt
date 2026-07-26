@@ -8,6 +8,15 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(OWC_BUILD_TESTS "Build unit tests" ON)
 option(OWC_BUILD_EXAMPLES "Build examples" ON)
+option(OWC_ENABLE_COVERAGE "Build with gcov (--coverage) for test coverage" OFF)
+
+if(OWC_ENABLE_COVERAGE)
+  if(NOT CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    message(FATAL_ERROR "OWC_ENABLE_COVERAGE requires GCC or Clang")
+  endif()
+  add_compile_options(--coverage -O0 -g)
+  add_link_options(--coverage)
+endif()
 
 add_library(owc
   src/owc/dimension.cpp
@@ -52,6 +61,7 @@ if(OWC_BUILD_TESTS)
     tests/test_replace_strategy.cpp
     tests/test_racos_common.cpp
     tests/test_optimizers.cpp
+    tests/test_coverage_gaps.cpp
   )
   target_link_libraries(owc_tests PRIVATE owc GTest::gtest_main)
   include(GoogleTest)

@@ -54,14 +54,12 @@ void RacosCommon::init_population() {
   while (i < train) {
     bool distinct = true;
     Solution x = distinct_sample(data_, &distinct, train);
-    if (!distinct && x.x().empty()) {
+    if (!distinct) {
       break;
     }
-    if (distinct) {
-      objective_->eval(x);
-      data_.push_back(std::move(x));
-      ++i;
-    }
+    objective_->eval(x);
+    data_.push_back(std::move(x));
+    ++i;
   }
   selection();
 }

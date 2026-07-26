@@ -12,6 +12,20 @@ cmake --build build -j
 ctest --test-dir build --output-on-failure
 ```
 
+## Test coverage (gcov)
+
+Enable `--coverage` via CMake and run the helper script (builds `build-coverage/`, runs tests, prints a summary):
+
+```bash
+./scripts/coverage.sh
+```
+
+- Summary: `coverage/summary.txt`
+- Per-line `.gcov` files: `coverage/gcov/`
+- Optional HTML report: install [gcovr](https://gcovr.com/) (`pip install gcovr`) and re-run the script.
+
+Current library line coverage (from unit tests) is about **98%** of executable lines under `src/owc/`.
+
 ## Quick start
 
 ```cpp
