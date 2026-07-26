@@ -74,4 +74,8 @@ if(OWC_BUILD_EXAMPLES)
 
   add_executable(mixed_demo examples/mixed_demo.cpp)
   target_link_libraries(mixed_demo PRIVATE owc)
+
+  add_executable(compare_bench examples/compare_bench.cpp)
+  target_include_directories(compare_bench PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/examples)
+  target_link_libraries(compare_bench PRIVATE owc)
 endif()
